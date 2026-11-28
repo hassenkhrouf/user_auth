@@ -1,63 +1,58 @@
-# user-auth
+# User Auth (Express + bcrypt)
 
-Simple Node + Express user auth demo with a clean frontend (vanilla HTML/CSS/JS).
+A small authentication demo: an Express API with bcrypt password hashing and a vanilla HTML/CSS/JS frontend.
+
+**Live demo:** <https://user-auth-seven-tau.vercel.app>
 
 ## Features
 
-- Login and Register forms with a smooth switch animation.
-- Centered feedback messages under each card (errors in red).
-- Backend routes mounted at `/api/auth`.
+- Login and register forms with a smooth switch animation
+- Passwords hashed with bcrypt before storage
+- Inline feedback messages for success and error states
+- Single-page frontend served by the same Express app
 
-## Prerequisites
+## Tech stack
 
-- Node.js 14+ installed
-- npm
+- Node.js
+- Express 4
+- bcryptjs
+- Vanilla HTML, CSS, and JavaScript
 
-## Install
+## Run locally
 
-1. From project root:
-   npm install
+```bash
+npm install
+npm start
+```
 
-## Run
+Then open <http://localhost:3000>.
 
-1. Start server:
-   npm start
-2. Open in browser:
-   http://localhost:3000
+## API
 
-## Frontend
+| Method | Path                 | Description                        |
+| ------ | -------------------- | ---------------------------------- |
+| GET    | `/api/auth`          | Health check                       |
+| POST   | `/api/auth/register` | Create an account                  |
+| POST   | `/api/auth/login`    | Verify an email and password       |
 
-- Files in `public/`
-  - `public/index.html` — forms and layout
-  - `public/styles.css` — UI styles (feedback centered)
-  - `public/js/main.js` — handles form switching, POST requests and shows feedback
-- The frontend posts to:
-  - POST /api/auth/login
-  - POST /api/auth/register
+Request body for both POST routes:
 
-If your auth router uses different paths, update `public/js/main.js` endpoints to match.
+```json
+{ "email": "demo@example.com", "password": "secret123" }
+```
 
-## Backend
+## Project structure
 
-- `server.js` mounts the auth router:
-  app.use('/api/auth', require('./routes/auth'));
-- Ensure your router defines POST `/login` and POST `/register`.
-- Ensure JSON parsing middleware is enabled:
-  app.use(express.json()) or app.use(bodyParser.json())
+```
+server.js           Express app, static files, and root route
+routes/auth.js      Register and login handlers
+public/index.html   Login and register forms
+public/styles.css   Styles
+public/js/main.js   Form switching and API calls
+```
 
-## Troubleshooting
+## Limitations
 
-- "Cannot POST /login" → frontend called `/login` but server expects `/api/auth/login`. Fix by updating `public/js/main.js` or add matching route on server.
-- Check the browser Network tab for request URL, status and response body.
-- Server logs: check terminal where Node is running.
-
-## Where to edit
-
-- Change endpoints: `public/js/main.js`
-- Change UI: `public/styles.css` and `public/index.html`
-- Backend routes: `routes/auth.js` and `server.js`
-
-## Notes
-
-- Feedback divs are hidden when empty to avoid layout shifts.
-- Replace placeholder auth logic with your real authentication and validation.
+- Accounts are stored in memory, so they disappear when the server restarts or the serverless function goes cold.
+- There are no sessions, cookies, tokens, rate limiting, or database persistence.
+- This is a learning demo, not a production authentication service.
