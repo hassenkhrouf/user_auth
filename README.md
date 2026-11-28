@@ -2,6 +2,8 @@
 
 A small authentication demo: an Express API with bcrypt password hashing and a vanilla HTML/CSS/JS frontend.
 
+**Live demo:** <https://user-auth-pi-beryl.vercel.app>
+
 ## Features
 
 - Login and register forms with a smooth switch animation
